@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.env
+.env.*
+Recordings/
+PrivateProgress/
