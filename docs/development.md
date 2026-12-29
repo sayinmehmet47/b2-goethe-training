@@ -2,7 +2,8 @@
 
 ## Milestones
 
-- [ ] Foundation: Swift package, portable tests, CI verification.
+- [x] Foundation: Swift package, portable tests, CI verification.
+- [ ] Internationalization: German and English at launch, extensible locale-keyed UI and explanations; German-only exam content. Add fallback and locale-invariant score tests.
 - [ ] Exam domain: validated task formats, scoring, timing, deterministic resume and playback policy.
 - [ ] First complete original exam: 5 Lesen parts and 4 Hören parts, 2 Schreiben and 2 Sprechen tasks. Validate keys and verify difficulty and listening scripts against official format.
 - [ ] Multiplatform SwiftUI: start/finish, navigation, timer, progress, review; local storage with isolated test state.
@@ -18,4 +19,4 @@ CI is read-only (no deployment credentials). Any distribution, signing, or merge
 
 ## Official format
 
-Use the adult model and published rubric as reference, not as content to copy. The official durations are Lesen 65 min, Hören about 40 min, Schreiben 75 min, Sprechen pair examination 15 min plus preparation. The separate grading/content milestone will verify all fine-grained exam details before implementing them.
+Use the adult model and published rubric as reference, not as content to copy. The official durations are Lesen 65 min, Hören about 40 min, Schreiben 75 min, Sprechen pair examination 15 min plus preparation. Use [the exam blueprint](exam-blueprint.md) to implement the domain and test fixtures. Validate any changed rule against the source before coding.
