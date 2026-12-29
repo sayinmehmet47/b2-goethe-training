@@ -15,3 +15,9 @@ Use isolated synthetic tests, deterministic clocks, and injected audio/storage a
 Follow current official adult Goethe B2 format and rubric; create original content and verify each answer key against its text. Mark subjective scoring as unofficial.
 
 Use only standard no-cost GitHub hosted runners, with timeouts and cancellation of superseded runs; stop if costs or approval are required. Do not start additional paid agent tasks.
+
+## Internationalization
+
+The app serves learners globally. German remains the exam language: questions, options, passages and speech are not translated during an exam. Localize UI and post-exam explanations independently using locale keys and String Catalogs; keep stable language-independent IDs and scoring. Start with complete German and English localization, add other reviewed language packs incrementally, and use a documented fallback. Preserve the decisive German evidence in every translation. Never hard-code a Turkish-only or any single learner-language requirement. Test locale switching, missing translations, plural handling, layout expansion and right-to-left layout.
+
+Review [the exam blueprint](docs/exam-blueprint.md) before changing the content schema, timers, scoring or playback rules.
