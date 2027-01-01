@@ -22,7 +22,7 @@ Independent practice product. Format reference checked 2026-12-29. All shipped q
 
 Reading has a shared 65-minute limit; the official practice page suggests 18, 12, 12, 12 and 6 minutes by section (suggestions, not hard section cutoffs). Writing has a shared 75-minute limit. Listening lasts roughly 40 minutes, including exam instructions and timing. Speaking pair exam normally lasts 15 minutes, with another 15 minutes of preparation, around four minutes per presentation and five minutes for the discussion.
 
-Sources: [Lesen](https://bfu.goethe.de/b2_mod_2MX6/lesen.php), [Hören](https://bfu.goethe.de/b2_mod_2MX6/hoeren.php), [Schreiben](https://bfu.goethe.de/b2_mod_2MX6/schreiben.php), [Sprechen](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php). See [official exam regulations](https://www.goethe.de/resources/files/pdf315/durchfuehrungsbestimmungen-goethe-zertifikat-b2-erwachsene-und-jugendliche-v2.pdf) for scoring and administration; recheck before content changes.
+Sources: [Lesen](https://bfu.goethe.de/b2_mod_2MX6/lesen.php), [Hören](https://bfu.goethe.de/b2_mod_2MX6/hoeren.php), [Schreiben](https://bfu.goethe.de/b2_mod_2MX6/schreiben.php), [Sprechen](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php). See [official exam regulations](https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_B2.pdf) (1 September 2025, sections 4.1, 4.2, 6.3 and digital annex) for scoring and administration; recheck before content changes.
 
 ## Listening and audio
 
@@ -46,3 +46,11 @@ Reading and listening each have 30 scored items; correct = 1, otherwise 0. Conve
 2. Core: timer deadlines under fake clock; playback caps including restart, scoring bounds and official threshold; persistence restores the same attempt and locale change never changes correct answers.
 3. Native integration/E2E: open exam, select German/English, answer, background/relaunch, submit, receive score and review. Test playback limits, local audio, microphone permission, recording and offline operation. Inspect actual simulator screenshots and .xcresult; no fabricated pass.
 4. Acceptance: a complete timed trial, manually review actual audio and text, confirm no assistance during exam mode; keep content audit evidence and any limitations with the PR. Validate real iPhone and Mac behavior before release.
+
+## Portable objective session policy
+
+The scored content schema excludes worked examples. Lesen 1 and Hören 3 permit reuse of matching entities; Lesen 2, 4 and 5 use single-use answer pools (respectively eight, seven and seven available scored candidates, excluding examples). In strict Hören 1, five independent clips each serve two scored items; every clip has its own one-play entitlement. Parts 2–4 have one clip each with caps 2/1/2. Evidence may refer to different cues in the same clip.
+
+`ObjectiveExam.validate()` checks structural counts, references, exact evidence text, rights/source metadata, choice pools, cue ranges and explanations. Pending review is permitted in synthetic development fixtures; passing validation does not prove semantic accuracy, difficulty, actual audio existence, or release readiness. Actual original content, independent review and asset verification are later tickets. Writing/speaking content and rubric are separate work.
+
+`ObjectiveSession` uses injected wall-clock dates and serializable versioned snapshots bound to content ID and revision. Each module has one shared deadline: before it, selections may be changed or cleared; at or after it, no changes. Observe time and save state on timer ticks and before suspending; keep the last observed time to prevent ordinary rollback from reopening an observed expiry. It is not tamper-resistant. Persist the updated playback ledger before starting audio. An interrupted play is consumed; never restart it as a new entitlement. Results are available only on submission or expiry. Strict UI will hide answers, explanations, and transcripts until review; practice UI is separate. Store snapshots locally only; actual persistence and UI/audio behavior are tested later.
