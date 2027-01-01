@@ -215,7 +215,7 @@ public struct ObjectiveExam: Codable, Sendable {
                     throw CoreError.invalidContent("Missing feedback or distractor rationale")
                 }
             }
-            guard usedOptions == Set(options.keys), usedPassages == Set(passages.keys) else {
+            guard usedOptions == Set(options.keys), module != .hoeren || usedPassages == Set(passages.keys) else {
                 throw CoreError.invalidContent("Unreferenced scored material")
             }
         }
